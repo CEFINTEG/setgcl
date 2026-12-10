@@ -1,0 +1,31 @@
+Source: setgcl
+Section: utils
+Priority: optional
+Maintainer: National Institute of Advanced Industrial Science and Technology (AIST) <katou.takeharu@aist.go.jp>
+Build-Depends:
+ debhelper-compat (= 13),
+ dh-python,
+ python3-all,
+ python3-yaml,
+ python3-jsonschema,
+ gettext,
+ autoconf,
+ automake,
+ pkg-config
+Standards-Version: 4.6.2
+
+Package: setgcl
+Architecture: all
+Depends:
+ ${misc:Depends},
+ ${python3:Depends},
+ python3 (>= 3.9),
+ python3-yaml,
+ python3-jsonschema,
+ iproute2,
+ systemd
+Suggests:
+ bash-completion,
+ zsh
+Description: Configure TSN TAPRIO gate control lists.
+ The command applies validated TAPRIO gate control lists to TSN interfaces.

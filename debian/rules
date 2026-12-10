@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+
+%:
+	dh $@ --with python3
+
+override_dh_auto_configure:
+	./autogen.sh
+	./configure PYTHON=python3 --prefix=/usr --sysconfdir=/etc \
+		--with-ptp-wait-ready-unit='ptp-wait-ready@%i.service' \
+		--with-zsh-completion-dir=/usr/share/zsh/vendor-completions
+
+override_dh_auto_build:
+	$(MAKE)
+
+override_dh_auto_install:
+	$(MAKE) DESTDIR=$(CURDIR)/debian/setgcl install
+
+override_dh_install:
+	:
+
+override_dh_auto_test:
+	$(MAKE) check
+
+override_dh_installsystemd:
+	dh_installsystemd --no-enable --no-start

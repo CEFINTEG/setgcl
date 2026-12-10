@@ -1,0 +1,104 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "setgcl NIC device profile",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "device",
+    "taprio",
+    "stab"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer"
+    },
+    "device": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "vendor",
+        "model"
+      ],
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "vendor": {
+          "type": "string"
+        },
+        "model": {
+          "type": "string"
+        }
+      }
+    },
+    "taprio": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "num_tc",
+        "map",
+        "queues",
+        "flags"
+      ],
+      "properties": {
+        "num_tc": {
+          "type": "integer"
+        },
+        "map": {
+          "type": "array",
+          "items": {
+            "type": "integer"
+          }
+        },
+        "queues": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "count",
+              "offset"
+            ],
+            "properties": {
+              "count": {
+                "type": "integer"
+              },
+              "offset": {
+                "type": "integer"
+              }
+            }
+          }
+        },
+        "flags": {
+          "type": "integer"
+        }
+      }
+    },
+    "stab": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mtu",
+        "tsize",
+        "overhead",
+        "linklayer"
+      ],
+      "properties": {
+        "mtu": {
+          "type": "integer"
+        },
+        "tsize": {
+          "type": "integer"
+        },
+        "overhead": {
+          "type": "integer"
+        },
+        "linklayer": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

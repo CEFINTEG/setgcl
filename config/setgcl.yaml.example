@@ -1,0 +1,12 @@
+# -*- mode: yaml; coding: utf-8-unix -*-
+# SPDX-License-Identifier: BSD-2-Clause
+# Copyright (c) 2026 National Institute of Advanced Industrial Science and Technology (AIST)
+#
+# 最小の利用者GCL設定例である。
+# taprioとexecutionを省略した場合はグループごとに組み込み既定値を使用する。
+# device_profileとdevice_profile_fileを省略したNICはintel-i225-lmを使用する。
+version: 1
+interface_groups:
+  - name: default
+    interfaces:
+      - name: tsnnic0

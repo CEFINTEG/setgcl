@@ -1,0 +1,11 @@
+setgcl (0.1.1-1) unstable; urgency=medium
+
+  * Applied the results of the CT test to the test program.
+
+ -- National Institute of Advanced Industrial Science and Technology (AIST) <katou.takeharu@aist.go.jp>  Sun, 06 Sep 2026 00:00:00 +0900
+
+setgcl (0.1.0-1) unstable; urgency=medium
+
+  * Initial repository skeleton.
+
+ -- National Institute of Advanced Industrial Science and Technology (AIST) <katou.takeharu@aist.go.jp>  Sun, 06 Sep 2026 00:00:00 +0900

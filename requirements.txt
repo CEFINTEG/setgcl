@@ -1,0 +1,7 @@
+# setgcl runtime Python modules will be installed from OS distribution packages.
+# Planned runtime dependencies:
+#   PyYAML
+#   jsonschema
+# Planned development dependencies:
+#   pytest
+#   coverage

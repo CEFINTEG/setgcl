@@ -1,0 +1,66 @@
+Name:           setgcl
+Version:        @VERSION@
+Release:        1%{?dist}
+Summary:        Configure TSN TAPRIO gate control lists.
+
+License:        BSD
+Source0:        %{name}-%{version}.tar.gz
+BuildArch:      noarch
+
+BuildRequires:  python3
+BuildRequires:  python3-devel
+BuildRequires:  python3-pyyaml
+BuildRequires:  python3-jsonschema
+BuildRequires:  gettext
+BuildRequires:  autoconf
+BuildRequires:  automake
+BuildRequires:  make
+BuildRequires:  gcc
+BuildRequires:  systemd-rpm-macros
+
+Requires:       python3 >= 3.9
+Requires:       python3-pyyaml
+Requires:       python3-jsonschema
+Requires:       iproute
+Requires:       systemd
+
+Suggests:       bash-completion
+Suggests:       zsh
+
+%description
+setgcl configures Time-Sensitive Networking TAPRIO gate control lists.
+The command applies validated TAPRIO gate control lists to TSN interfaces.
+
+%prep
+%autosetup -n %{name}-%{version}
+
+%build
+./autogen.sh
+%configure PYTHON=python3 --with-ptp-wait-ready-unit=ptp-wait-ready.service
+%make_build
+
+%install
+rm -rf %{buildroot}
+%make_install
+
+%files
+%license LICENSE
+%dir %{python3_sitelib}/setgcl
+%{python3_sitelib}/setgcl/*
+%{_bindir}/setgcl
+%dir %{_datadir}/setgcl
+%dir %{_datadir}/setgcl/device-profiles
+%{_datadir}/setgcl/device-profiles/*
+%{_unitdir}/setgcl@.service
+%{_datadir}/bash-completion/completions/setgcl
+%{_datadir}/zsh/site-functions/_setgcl
+%dir %{_sysconfdir}/setgcl
+%dir %{_docdir}/%{name}
+%dir %{_docdir}/%{name}/examples
+%{_docdir}/%{name}/examples/*
+
+%changelog
+* Thu Sep 10 2026 National Institute of Advanced Industrial Science and Technology (AIST) <katou.takeharu@aist.go.jp> - 0.1.1-1
+- Applied the results of the CT test to the test program.
+* Sun Sep 06 2026 National Institute of Advanced Industrial Science and Technology (AIST) <katou.takeharu@aist.go.jp> - 0.1.0-1
+- Initial setgcl repository skeleton.

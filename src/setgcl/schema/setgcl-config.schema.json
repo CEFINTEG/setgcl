@@ -1,0 +1,98 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "setgcl user configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "interface_groups"
+  ],
+  "properties": {
+    "version": {
+      "type": "integer"
+    },
+    "interface_groups": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "name",
+          "interfaces"
+        ],
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "interfaces": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "name"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "device_profile": {
+                  "type": "string"
+                },
+                "device_profile_file": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "taprio": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "base_time_ns": {
+                "type": "integer"
+              },
+              "schedule": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "open_traffic_classes",
+                    "interval_ns"
+                  ],
+                  "properties": {
+                    "open_traffic_classes": {
+                      "type": "array",
+                      "items": {
+                        "type": "integer"
+                      }
+                    },
+                    "interval_ns": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "execution": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "command_timeout_seconds": {
+                "type": "number"
+              },
+              "max_attempts": {
+                "type": "integer"
+              },
+              "retry_interval_seconds": {
+                "type": "number"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

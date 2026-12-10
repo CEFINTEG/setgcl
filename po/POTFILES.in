@@ -1,0 +1,5 @@
+src/setgcl/cli.py
+src/setgcl/configuration.py
+src/setgcl/core_i18n.py
+src/setgcl/model.py
+src/setgcl/setgcl.py

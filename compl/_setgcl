@@ -1,0 +1,49 @@
+#
+# -*- coding:utf-8 mode:zsh -*-
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# Copyright (c) 2026 National Institute of Advanced Industrial Science and Technology (AIST)
+# This file is distributed under the two-clause BSD license.
+# For the full text of the license, see the LICENSE file in the project root directory.
+# このファイルは2条項BSDライセンスの下で配布されています。
+# ライセンス全文はプロジェクト直下の LICENSE を参照してください。
+#
+# OpenAI's ChatGPT partially generated this code.
+# Author has modified some parts.
+# OpenAIのChatGPTがこのコードの一部を生成しました。
+# 著者が修正している部分があります。
+#compdef setgcl
+
+#
+# setgcl用Zsh補完処理
+#
+
+_setgcl()
+{
+    local -a interfaces
+
+    #
+    # 実行ノードに存在するネットワークインターフェースだけを候補として収集する。
+    #
+    if [[ -d /sys/class/net ]]; then
+        interfaces=(/sys/class/net/*(N:t))
+    fi
+
+    #
+    # 確定済みCLIと値候補の対応を定義する。
+    #
+    _arguments \
+        '(-h --help)'{-h,--help}'[show help message and exit]' \
+        '--config=[YAML configuration file]:configuration file:_files -g "*.{yaml,yml}"' \
+        '--interface=[network interface selected from the configuration]:interface:->interfaces' \
+        '--verbose[enable debug logging]' \
+        '--version[show program version and exit]'
+
+    case "${state}" in
+        interfaces)
+            _describe 'network interface' interfaces
+            ;;
+    esac
+}
+
+_setgcl "$@"

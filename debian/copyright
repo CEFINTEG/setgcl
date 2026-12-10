@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: setgcl
+Source: https://example.invalid/setgcl
+
+Files: *
+Copyright: 2026 National Institute of Advanced Industrial Science and Technology (AIST)
+License: BSD-2-Clause
+
+License: BSD-2-Clause
+ Redistribution and use in source and binary forms, with or without
+ modification, are permitted provided that the conditions in the LICENSE file
+ are met.

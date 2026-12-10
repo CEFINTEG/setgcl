@@ -1,0 +1,117 @@
+#
+# -*- coding:utf-8 mode:bash -*-
+# SPDX-License-Identifier: BSD-2-Clause
+#
+# Copyright (c) 2026 National Institute of Advanced Industrial Science and Technology (AIST)
+# This file is distributed under the two-clause BSD license.
+# For the full text of the license, see the LICENSE file in the project root directory.
+# このファイルは2条項BSDライセンスの下で配布されています。
+# ライセンス全文はプロジェクト直下の LICENSE を参照してください。
+#
+# OpenAI's ChatGPT partially generated this code.
+# Author has modified some parts.
+# OpenAIのChatGPTがこのコードの一部を生成しました。
+# 著者が修正している部分があります。
+
+#
+# setgcl用Bash補完処理
+#
+
+_setgcl_complete_interfaces()
+{
+    local value="$1"
+    local path
+    local -a interfaces=()
+
+    #
+    # 実行ノードに存在するネットワークインターフェースだけを候補として収集する。
+    #
+    if [[ -d /sys/class/net ]]; then
+        for path in /sys/class/net/*; do
+            [[ -e "${path}" ]] || continue
+            interfaces+=("${path##*/}")
+        done
+    fi
+
+    mapfile -t COMPREPLY < <(
+        compgen -W "${interfaces[*]}" -- "${value}"
+    )
+}
+
+_setgcl_complete_config_files()
+{
+    local value="$1"
+
+    #
+    # bash-completionから読み込まれた場合はYAMLファイルとディレクトリに候補を
+    # 限定し、直接sourceされた場合はBash標準のファイル候補へフォールバックする。
+    #
+    if declare -F _filedir >/dev/null 2>&1; then
+        cur="${value}"
+        _filedir '@(yaml|yml)'
+    else
+        mapfile -t COMPREPLY < <(
+            compgen -f -- "${value}"
+        )
+    fi
+}
+
+_setgcl()
+{
+    local cur prev value
+    local -a options=(
+        --config
+        --interface
+        --verbose
+        --version
+        -h
+        --help
+    )
+
+    COMPREPLY=()
+    cur="${COMP_WORDS[COMP_CWORD]}"
+    prev="${COMP_WORDS[COMP_CWORD-1]}"
+
+    #
+    # argparseが受理する--option=value形式でも値候補を提示する。
+    #
+    case "${cur}" in
+        --config=*)
+            value="${cur#--config=}"
+            _setgcl_complete_config_files "${value}"
+            COMPREPLY=("${COMPREPLY[@]/#/--config=}")
+            return 0
+            ;;
+        --interface=*)
+            value="${cur#--interface=}"
+            _setgcl_complete_interfaces "${value}"
+            COMPREPLY=("${COMPREPLY[@]/#/--interface=}")
+            return 0
+            ;;
+    esac
+
+    #
+    # 直前のオプションに応じて値候補を限定する。
+    #
+    case "${prev}" in
+        --config)
+            _setgcl_complete_config_files "${cur}"
+            return 0
+            ;;
+        --interface)
+            _setgcl_complete_interfaces "${cur}"
+            return 0
+            ;;
+    esac
+
+    #
+    # オプション名の入力中だけ利用可能なオプションを候補として提示する。
+    #
+    if [[ -z "${cur}" || "${cur}" == -* ]]; then
+        mapfile -t COMPREPLY < <(
+            compgen -W "${options[*]}" -- "${cur}"
+        )
+    fi
+}
+
+complete -F _setgcl setgcl
